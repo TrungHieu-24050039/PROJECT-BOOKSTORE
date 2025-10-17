@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HẠNH PHÚC STORE</title>
+
+  <!-- Thêm favicon -->
+  <link rel="icon" type="image/png" href="images/logobansach.png">
+  <!-- Nếu bạn dùng file favicon.ico thì dùng dòng này thay thế -->
+  <!-- <link rel="icon" href="favicon.ico" type="image/x-icon"> -->
+
+  <!-- Liên kết file CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+ 
+  <style>
+    /* ==== Nâng cấp thanh menu có icon ==== */
+    .main-nav {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .nav-link .icon {
+      font-size: 1.1rem;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-link:hover .icon {
+      transform: scale(1.2) rotate(-8deg);
+      filter: drop-shadow(0 0 8px rgba(58,160,255,0.6));
+    }
+
+    /* Khi hover vào link thường */
+    .nav-link:hover {
+      background: rgba(58,160,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Nút active riêng cho Cửa hàng */
+    .shop-link.active {
+      background: linear-gradient(90deg, #3aa0ff, #66c2ff, #3aa0ff);
+      color: #fff !important;
+      box-shadow: 0 0 16px rgba(58,160,255,0.4);
+      animation: pulseGlow 3s infinite linear;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(58,160,255,0.3); }
+      50% { box-shadow: 0 0 24px rgba(58,160,255,0.7); }
+      100% { box-shadow: 0 0 10px rgba(58,160,255,0.3); }
+    }
+
+    /* Làm icon cửa hàng lung linh hơn */
+    .shop-link.active .icon {
+      filter: drop-shadow(0 0 6px #fff);
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">HẠNH PHÚC GROUP</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link"><span class="icon">🏠</span> Trang chủ</a>
+        <a href="members.html" class="nav-link"><span class="icon">👥</span> Thành viên</a>
+        <a href="shop.html" class="nav-link shop-link"><span class="icon">🛒</span> Cửa hàng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="container hero-grid">
+      <section>
+        <h1>CHÀO MỪNG BẠN ĐẾN VỚI TIỆM SÁCH HẠNH PHÚC GROUP</h1>
+        <p>NƠI THỎA MÃN NIỀM ĐAM MÊ ĐỌC SÁCH</p>
+        <p class="cta">
+                    <a class="btn ghost" href="shop.html">Mua sách ngay</a>
+        </p>
+      </section>
+
+      <aside class="hero-book">
+        <img src="images/logobansach.png" alt="Sách minh họa" />
+      </aside>
+    </div>
+  </main>
+
+   </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>HẠNH PHÚC — WEBSITE BÁN SÁCH</p>
+    </div>
+  </footer>
+</body>
+</html>

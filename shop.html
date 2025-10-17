@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cửa hàng - Hạnh Phúc Group</title>
+  <link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" type="image/png" href="images/logobansach.png">
+
+  <style>
+    /* Popup mua */
+    .buy-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .buy-panel {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      max-width: 700px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      position: relative;
+      animation: fadeIn .3s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    .buy-panel img {width: 200px; height: 260px; object-fit: cover; border-radius: 8px;}
+    .buy-panel .close-btn {
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #999;
+    }
+    .payment-form label {display: block; margin: 6px 0;}
+    .payment-form input[type="text"] {
+      width: 100%; padding: 6px; border-radius: 8px; border: 1px solid #ccc;
+    }
+    .actions {margin-top: 10px; display: flex; gap: 10px;}
+    .btn {background: var(--primary); color: white; padding: 8px 14px; border-radius: 10px; border: none; cursor: pointer;}
+    .btn.ghost {background: #eee; color: black;}
+    /* Yêu thích */
+    .fav-btn.active {background: var(--accent); color: #fff;}
+    .favorites-panel ul li {font-weight: 700; cursor: pointer;}
+    /* Hiệu ứng nhấp nháy */
+    @keyframes blink {
+      0%,100% {box-shadow: 0 0 0 rgba(255,122,162,0);}
+      50% {box-shadow: 0 0 20px 8px rgba(255,122,162,0.6);}
+    }
+    .highlight-blink {
+      animation: blink 1.5s ease;
+    }
+    /* Thanh tìm kiếm */
+    .search-bar {
+      margin: 10px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">HẠNH PHÚC GROUP</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="members.html" class="nav-link">Thành viên</a>
+        
+        <a href="shop.html" class="nav-link active">Cửa hàng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container shop-page">
+    <h2>Cửa hàng sách</h2>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Tìm sách theo tên...">
+    </div>
+
+    <section class="books-grid" id="book-list">
+      <!-- 6 quyển sách -->
+      <article class="book-card" data-id="1" data-title="Harry Potter Và Hòn Đá Phù Thủy" data-price="120.000₫" data-img="images/book1.png">
+        <img src="images/book1.png" alt="Book 1" class="book-cover" />
+        <h4 class="book-title">Harry Potter Và Hòn Đá Phù Thủy</h4>
+        <p class="book-author">JK ROWLING</p>
+        <div class="book-meta">
+          <span class="price">120.000₫</span>
+          <button class="fav-btn">❤</button>
+          <button class="buy-btn">MUA</button>
+        </div>
+      </article>
+
+      <article class="book-card" data-id="2" data-title="Nhà Giả Kim" data-price="150.000₫" data-img="images/book2.jpg">
+        <img src="images/book2.jpg" alt="Book 2" class="book-cover" />
+        <h4 class="book-title">Nhà Giả Kim</h4>
+        <p class="book-author">Paulo Coelho</p>
+        <div class="book-meta">
+          <span class="price">150.000₫</span>
+          <button class="fav-btn">❤</button>
+          <button class="buy-btn">MUA</button>
+        </div>
+      </article>
+
+      <article class="book-card" data-id="3" data-title="Tuổi Trẻ Đáng Giá Bao Nhiêu?" data-price="90.000₫" data-img="images/book3.png">
+        <img src="images/book3.png" alt="Book 3" class="book-cover" />
+        <h4 class="book-title">Tuổi Trẻ Đáng Giá Bao Nhiêu?</h4>
+        <p class="book-author">Rosie Nguyễn</p>
+        <div class="book-meta">
+          <span class="price">90.000₫</span>
+          <button class="fav-btn">❤</button>
+          <button class="buy-btn">MUA</button>
+        </div>
+      </article>
+
+      <article class="book-card" data-id="4" data-title="Harry Potter Và Hoàng Tử Lai" data-price="200.000₫" data-img="images/book4.png">
+        <img src="images/book4.png" alt="Book 4" class="book-cover" />
+        <h4 class="book-title">Harry Potter Và Hoàng Tử Lai</h4>
+        <p class="book-author">JK ROWLING</p>
+        <div class="book-meta">
+          <span class="price">200.000₫</span>
+          <button class="fav-btn">❤</button>
+          <button class="buy-btn">MUA</button>
+        </div>
+      </article>
+
+      <article class="book-card" data-id="5" data-title="Tư Duy Ngược" data-price="75.000₫" data-img="images/book5.jpg">
+        <img src="images/book5.jpg" alt="Book 5" class="book-cover" />
+        <h4 class="book-title">Tư Duy Ngược</h4>
+        <p class="book-author">Nguyễn Anh Dũng</p>
+        <div class="book-meta">
+          <span class="price">75.000₫</span>
+          <button class="fav-btn">❤</button>
+          <button class="buy-btn">MUA</button>
+        </div>
+      </article>
+
+      <article class="book-card" data-id="6" data-title="Sherlock Holmes Toàn Tập" data-price="130.000₫" data-img="images/book6.png">
+        <img src="images/book6.png" alt="Book 6" class="book-cover" />
+        <h4 class="book-title">Sherlock Holmes Toàn Tập</h4>
+        <p class="book-author">Arthur Conan Doyle</p>
+        <div class="book-meta">
+          <span class="price">130.000₫</span>
+          <button class="fav-btn">❤</button>
+          <button class="buy-btn">MUA</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Danh sách yêu thích -->
+    <aside class="favorites-panel">
+      <h3>Danh sách yêu thích ❤</h3>
+      <ul id="fav-list"></ul>
+    </aside>
+  </main>
+
+  <!-- Modal mua -->
+  <div class="buy-modal" id="buyModal">
+    <div class="buy-panel">
+      <span class="close-btn" id="closeBuy">&times;</span>
+      <div class="buy-left">
+        <img id="buyImg" src="" alt="Sách" />
+      </div>
+      <div class="buy-right">
+        <h3 id="buyTitle"></h3>
+        <p class="price-large" id="buyPrice"></p>
+
+        <form class="payment-form">
+          <p>Chọn hình thức thanh toán:</p>
+          <label><input type="radio" name="payment" checked> Thanh toán bằng tiền mặt</label>
+          <label><input type="radio" name="payment"> Thanh toán bằng thẻ</label>
+
+          <label>Tên người nhận:
+            <input type="text" placeholder="Nhập tên người nhận" />
+          </label>
+          <label>Số điện thoại:
+            <input type="text" placeholder="Nhập số điện thoại" />
+          </label>
+          <label>Địa chỉ giao hàng:
+            <input type="text" placeholder="Nhập địa chỉ" />
+          </label>
+
+          <div class="actions">
+            <button type="button" class="btn">Mua</button>
+            <button type="button" class="btn ghost" id="cancelBuy">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>HẠNH PHÚC GROUP</p>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Yêu thích ======
+    const favButtons = document.querySelectorAll('.fav-btn');
+    const favList = document.getElementById('fav-list');
+    const favorites = new Map();
+
+    function updateFavorites() {
+      favList.innerHTML = '';
+      favorites.forEach((card, title) => {
+        const li = document.createElement('li');
+        li.textContent = title;
+        li.addEventListener('click', () => {
+          card.classList.add('highlight-blink');
+          setTimeout(() => card.classList.remove('highlight-blink'), 1500);
+          card.scrollIntoView({behavior:'smooth', block:'center'});
+        });
+        favList.appendChild(li);
+      });
+    }
+
+    favButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.book-card');
+        const title = card.dataset.title;
+        if (favorites.has(title)) {
+          favorites.delete(title);
+          btn.classList.remove('active');
+        } else {
+          favorites.set(title, card);
+          btn.classList.add('active');
+        }
+        updateFavorites();
+      });
+    });
+
+    // ====== Mua ======
+    const buyButtons = document.querySelectorAll('.buy-btn');
+    const modal = document.getElementById('buyModal');
+    const closeBtn = document.getElementById('closeBuy');
+    const cancelBtn = document.getElementById('cancelBuy');
+    const img = document.getElementById('buyImg');
+    const titleEl = document.getElementById('buyTitle');
+    const priceEl = document.getElementById('buyPrice');
+
+    buyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.book-card');
+        img.src = card.dataset.img;
+        titleEl.textContent = card.dataset.title;
+        priceEl.textContent = card.dataset.price;
+        modal.style.display = 'flex';
+      });
+    });
+
+    closeBtn.onclick = cancelBtn.onclick = () => {
+      modal.style.display = 'none';
+    };
+    window.onclick = e => {
+      if (e.target === modal) modal.style.display = 'none';
+    };
+
+    // ====== Tìm kiếm ======
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', () => {
+      const keyword = searchInput.value.toLowerCase();
+      document.querySelectorAll('.book-card').forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        card.style.display = title.includes(keyword) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

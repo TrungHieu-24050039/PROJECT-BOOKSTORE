@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thành viên - Nhóm</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" href="images/logobansach.png">
+
+  <style>
+    /* ==== Mạng xã hội ==== */
+    .social-link {
+      display: inline-block;
+      margin-top: 6px;
+      background: linear-gradient(90deg, #3aa0ff, #66c2ff);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(58,160,255,0.4);
+    }
+
+    .social-link::before {
+      content: "🌐 ";
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">HẠNH PHÚC GROUP</a>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="members.html" class="nav-link active">Thành viên</a>
+        
+        <a href="shop.html" class="nav-link"><span class="icon">🛒</span> Cửa hàng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container members-page">
+    <h2>Thông tin thành viên</h2>
+
+    <section class="members-grid">
+      <!-- Thành viên 1 -->
+      <article class="member-card">
+        <img src="images/member1.png" alt="Thành viên 1" class="member-photo" />
+        <h4>Dương Công Danh</h4>
+        <p class="role">Trưởng nhóm</p>
+        <label for="m1" class="view-btn">Xem</label>
+      </article>
+      <input class="modal-toggle" type="checkbox" id="m1" />
+      <div class="modal">
+        <label class="modal-bg" for="m1"></label>
+        <div class="modal-content">
+          <label for="m1" class="modal-close">&times;</label>
+          <div class="member-detail">
+            <img src="images/member1.png" alt="Dương Công Danh" />
+            <div>
+              <h3>Dương Công Danh</h3>
+              <p><strong>Sinh:</strong> 04/12/2006</p>
+              <p><strong>Nơi sinh:</strong> Đồng Tháp</p>
+              <p><strong>MSSV:</strong> 24050028</p>
+              <p><strong>Sở thích:</strong> Đọc sách, lập trình</p>
+              <p><strong>Nhiệm vụ:</strong> Trưởng nhóm</p>
+              <a href="https://www.facebook.com/profile.php?id=61575615857681" target="_blank" class="social-link">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thành viên 2 -->
+      <article class="member-card">
+        <img src="images/member2.png" alt="Thành viên 2" class="member-photo" />
+        <h4>Trần Tấn Tài</h4>
+        <p class="role">Thành viên</p>
+        <label for="m2" class="view-btn">Xem</label>
+      </article>
+      <input class="modal-toggle" type="checkbox" id="m2" />
+      <div class="modal">
+        <label class="modal-bg" for="m2"></label>
+        <div class="modal-content">
+          <label for="m2" class="modal-close">&times;</label>
+          <div class="member-detail">
+            <img src="images/member2.png" alt="Trần Tấn Tài" />
+            <div>
+              <h3>Trần Tấn Tài</h3>
+              <p><strong>Sinh:</strong> 10/09/2005</p>
+              <p><strong>Nơi sinh:</strong> Cần Thơ</p>
+              <p><strong>MSSV:</strong> 24050029</p>
+              <p><strong>Sở thích:</strong> Thiết kế, game</p>
+              <p><strong>Nhiệm vụ:</strong> Nội dung</p>
+              <a href="https://www.facebook.com/gak0nn" target="_blank" class="social-link">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thành viên 3 -->
+      <article class="member-card">
+        <img src="images/member3.png" alt="Thành viên 3" class="member-photo" />
+        <h4>Phạm Đức Lộc</h4>
+        <p class="role">Thành viên</p>
+        <label for="m3" class="view-btn">Xem</label>
+      </article>
+      <input class="modal-toggle" type="checkbox" id="m3" />
+      <div class="modal">
+        <label class="modal-bg" for="m3"></label>
+        <div class="modal-content">
+          <label for="m3" class="modal-close">&times;</label>
+          <div class="member-detail">
+            <img src="images/member3.png" alt="Phạm Đức Lộc" />
+            <div>
+              <h3>Phạm Đức Lộc</h3>
+              <p><strong>Sinh:</strong> 04/06/2006</p>
+              <p><strong>Nơi sinh:</strong> Đắk Lắk</p>
+              <p><strong>MSSV:</strong> 24050030</p>
+              <p><strong>Sở thích:</strong> Thể thao, nhiếp ảnh</p>
+              <p><strong>Nhiệm vụ:</strong> Tổng hợp ảnh</p>
+              <a href="https://www.facebook.com/share/17F6ihMvRa/" target="_blank" class="social-link">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thành viên 4 -->
+      <article class="member-card">
+        <img src="images/member4.png" alt="Thành viên 4" class="member-photo" />
+        <h4>Nguyễn Hoàng Trung Hiếu</h4>
+        <p class="role">Thành viên</p>
+        <label for="m4" class="view-btn">Xem</label>
+      </article>
+      <input class="modal-toggle" type="checkbox" id="m4" />
+      <div class="modal">
+        <label class="modal-bg" for="m4"></label>
+        <div class="modal-content">
+          <label for="m4" class="modal-close">&times;</label>
+          <div class="member-detail">
+            <img src="images/member4.png" alt="Nguyễn Hoàng Trung Hiếu" />
+            <div>
+              <h3>Nguyễn Hoàng Trung Hiếu</h3>
+              <p><strong>Sinh:</strong> 19/10/2005</p>
+              <p><strong>Nơi sinh:</strong> Đồng Nai</p>
+              <p><strong>MSSV:</strong> 24050039</p>
+              <p><strong>Sở thích:</strong> Lập trình, âm nhạc</p>
+              <p><strong>Nhiệm vụ:</strong> Thiết kế</p>
+              <a href="https://www.facebook.com/ttnh.26072003" target="_blank" class="social-link">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thành viên 5 -->
+      <article class="member-card">
+        <img src="images/member5.png" alt="Thành viên 5" class="member-photo" />
+        <h4>Huỳnh Tấn Hưng</h4>
+        <p class="role">Thành viên</p>
+        <label for="m5" class="view-btn">Xem</label>
+      </article>
+      <input class="modal-toggle" type="checkbox" id="m5" />
+      <div class="modal">
+        <label class="modal-bg" for="m5"></label>
+        <div class="modal-content">
+          <label for="m5" class="modal-close">&times;</label>
+          <div class="member-detail">
+            <img src="images/member5.png" alt="Huỳnh Tấn Hưng" />
+            <div>
+              <h3>Huỳnh Tấn Hưng</h3>
+              <p><strong>Sinh:</strong> 04/12/2006</p>
+              <p><strong>Nơi sinh:</strong> Bình Dương</p>
+              <p><strong>MSSV:</strong> 24050004</p>
+              <p><strong>Sở thích:</strong> Vẽ, thiết kế UI</p>
+              <p><strong>Nhiệm vụ:</strong> Thiết kế</p>
+              <a href="https://www.facebook.com/share/1Z64nNdHe2/?mibextid=wwXIfr" target="_blank" class="social-link">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>HẠNH PHÚC GROUP</p>
+    </div>
+  </footer>
+</body>
+</html>
